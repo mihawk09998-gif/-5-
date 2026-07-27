@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Mercedes-Benz W221 S-Class | С Днём Рождения, Брат!</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Orbitron:wght@500;700;900&family=Russo+One&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. CORE SYSTEM & LUXURY AUTOMOTIVE STYLES
+       ========================================================================== */
+    :root {
+      --bg-color: #060709;
+      --panel-bg: rgba(14, 16, 22, 0.75);
+      --merc-silver: #e2e8f0;
+      --merc-chrome: linear-gradient(135deg, #f8fafc 0%, #94a3b8 45%, #e2e8f0 55%, #475569 100%);
+      --accent-red: #ff1e27;
+      --accent-amber: #ff9900;
+      --accent-xenon: #e0f2fe;
+      --accent-blue: #00d2ff;
+      --font-title: 'Russo One', sans-serif;
+      --font-gauge: 'Orbitron', sans-serif;
+      --font-body: 'Montserrat', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-color);
+      font-family: var(--font-body);
+      color: var(--merc-silver);
+      position: relative;
+    }
+
+    /* Subtle Carbon Fibre Grid Texture */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Ambient Spotlight Backdrop */
+    .ambient-spotlight {
+      position: absolute;
+      top: 35%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px;
+      height: 500px;
+      background: radial-gradient(ellipse at center, rgba(0, 210, 255, 0.12) 0%, rgba(255, 30, 39, 0.05) 45%, rgba(6, 7, 9, 0) 70%);
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 1s ease;
+    }
+
+    /* Screen Vibration / Body Shake Effect */
+    .vibrating {
+      animation: engineVibe 0.08s infinite alternate ease-in-out;
+    }
+
+    @keyframes engineVibe {
+      0% { transform: translate(1px, 1px) rotate(0deg); }
+      100% { transform: translate(-1px, -1.5px) rotate(0.1deg); }
+    }
+
+    /* Main Container */
+    .app-viewport {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* Sound Mute Toggle Button */
+    .sound-btn {
+      position: absolute;
+      top: 25px;
+      right: 25px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(20, 24, 33, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--merc-silver);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 100;
+      transition: all 0.3s ease;
+    }
+
+    .sound-btn:hover {
+      background: rgba(255, 30, 39, 0.2);
+      border-color: var(--accent-red);
+      transform: scale(1.08);
+    }
+
+
+    /* ==========================================================================
+       2. PHASE 1 & 2: W221 FRONT SILHOUETTE & ENGINE START BUTTON
+       ========================================================================== */
+    .phase-container {
+      position: absolute;
+      width: 100%;
+      max-width: 950px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s ease;
+    }
+
+    #phase-1-2 {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+    }
+
+    #phase-1-2.phase-hide {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.9) translateY(-40px);
+      pointer-events: none;
+    }
+
+    /* W221 Front Vector Art Frame */
+    .car-vector-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .w221-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 15px 25px rgba(0,0,0,0.8));
+    }
+
+    /* Headlight Xenon Beams (Phase 2 Animation) */
+    .headlight-beam {
+      opacity: 0;
+      transition: opacity 0.4s ease-out;
+    }
+
+    .headlight-on .headlight-beam {
+      opacity: 0.9;
+    }
+
+    .headlight-glow {
+      opacity: 0;
+      transition: opacity 0.3s ease-out;
+    }
+
+    .headlight-on .headlight-glow {
+      opacity: 1;
+      filter: drop-shadow(0 0 25px #00d2ff) drop-shadow(0 0 50px #ffffff);
+    }
+
+    /* Instructions Title */
+    .start-instruction {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .series-badge {
+      font-size: 0.8rem;
+      letter-spacing: 4px;
+      color: var(--accent-red);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      text-shadow: 0 0 10px rgba(255, 30, 39, 0.6);
+    }
+
+    .start-title {
+      font-family: var(--font-title);
+      font-size: clamp(1.3rem, 3.5vw, 2rem);
+      color: #ffffff;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+    }
+
+    /* REALISTIC MERCEDES ENGINE START STOP BUTTON */
+    .start-button-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .engine-start-btn {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #334155 0%, #0f172a 70%, #020617 100%);
+      border: 6px solid #475569;
+      box-shadow: 
+        0 0 0 2px #0f172a,
+        0 0 0 6px #1e293b,
+        0 15px 35px rgba(0, 0, 0, 0.9),
+        inset 0 4px 8px rgba(255, 255, 255, 0.2),
+        inset 0 -6px 12px rgba(0, 0, 0, 0.8);
+      cursor: pointer;
+      outline: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* Pulsing Outer Red Ring */
+    .engine-start-btn::before {
+      content: '';
+      position: absolute;
+      top: -12px;
+      left: -12px;
+      right: -12px;
+      bottom: -12px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-red);
+      opacity: 0.6;
+      box-shadow: 0 0 20px rgba(255, 30, 39, 0.6);
+      animation: buttonPulse 2s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes buttonPulse {
+      0% { transform: scale(0.96); opacity: 0.4; }
+      50% { transform: scale(1.05); opacity: 0.9; box-shadow: 0 0 30px rgba(255, 30, 39, 0.9); }
+      100% { transform: scale(0.96); opacity: 0.4; }
+    }
+
+    .engine-start-btn:hover {
+      transform: scale(1.06);
+      border-color: #94a3b8;
+    }
+
+    .engine-start-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Button Text Elements */
+    .btn-text-top {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .btn-text-main {
+      font-family: var(--font-title);
+      font-size: 1.1rem;
+      color: #ffffff;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+      margin-bottom: 2px;
+    }
+
+    .btn-text-bottom {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--accent-red);
+      text-transform: uppercase;
+      text-shadow: 0 0 8px rgba(255, 30, 39, 0.7);
+    }
+
+
+    /* ==========================================================================
+       3. PHASE 3: MERCEDES S-CLASS DASHBOARD GAUGE & LAUNCH CONTROL
+       ========================================================================== */
+    #phase-3 {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.9) translateY(40px);
+    }
+
+    #phase-3.phase-show {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1) translateY(0);
+    }
+
+    /* Speedometer Container */
+    .gauge-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .speedometer-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 25px rgba(0, 210, 255, 0.25));
+    }
+
+    /* Dynamic Speedometer Needle */
+    .gauge-needle {
+      transform-origin: 250px 250px;
+      transform: rotate(-120deg); /* 0 km/h start position */
+      transition: transform 2.5s cubic-bezier(0.1, 0.85, 0.25, 1);
+    }
+
+    /* Digital Speed Readout */
+    .digital-speed {
+      position: absolute;
+      top: 60%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+
+    .speed-number {
+      font-family: var(--font-gauge);
+      font-size: 3.2rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 0 20px rgba(0, 210, 255, 0.8);
+      line-height: 1;
+    }
+
+    .speed-unit {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* Metallic Neon Birthday Headline */
+    .birthday-headline {
+      text-align: center;
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease 2s;
+    }
+
+    .birthday-headline.reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .merc-subtitle {
+      font-size: 0.85rem;
+      letter-spacing: 5px;
+      color: var(--accent-amber);
+      text-transform: uppercase;
+      font-weight: 700;
+      text-shadow: 0 0 10px rgba(255, 153, 0, 0.6);
+      margin-bottom: 6px;
+    }
+
+    .merc-title {
+      font-family: var(--font-title);
+      font-size: clamp(2rem, 5.5vw, 3.6rem);
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(180deg, #ffffff 30%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 
+        0 0 15px rgba(255, 255, 255, 0.5),
+        0 0 35px var(--accent-blue);
+      letter-spacing: 2px;
+    }
+
+    /* Mercedes VIP Passport Card */
+    .passport-card {
+      width: 100%;
+      max-width: 680px;
+      background: var(--panel-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 22px 28px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.7), inset 0 0 15px rgba(255,255,255,0.05);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease 2.3s;
+    }
+
+    .passport-card.reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 15px;
+    }
+
+    .stat-box {
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-family: var(--font-title);
+      font-size: clamp(0.95rem, 2vw, 1.25rem);
+      color: #ffffff;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+    }
+
+    .stat-value.gold {
+      color: var(--accent-amber);
+      text-shadow: 0 0 10px rgba(255, 153, 0, 0.5);
+    }
+
+    .wish-paragraph {
+      font-size: clamp(0.9rem, 2.2vw, 1.05rem);
+      line-height: 1.6;
+      color: #cbd5e1;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    /* Action Buttons Group */
+    .card-actions {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .rev-btn {
+      padding: 12px 30px;
+      font-family: var(--font-title);
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #060709;
+      background: linear-gradient(135deg, var(--accent-red), var(--accent-amber));
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      outline: none;
+      box-shadow: 0 0 20px rgba(255, 30, 39, 0.5);
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rev-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 0 30px rgba(255, 30, 39, 0.8);
+    }
+
+    .rev-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* Mobile Adaptations */
+    @media (max-width: 600px) {
+      .car-vector-wrapper { height: 200px; }
+      .gauge-wrapper { height: 260px; }
+      .stats-grid { grid-template-columns: 1fr; gap: 10px; }
+      .passport-card { padding: 16px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Audio Toggle Button -->
+  <button class="sound-btn" id="sound-btn" title="Звук двигателя">
+    <svg id="sound-icon-on" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+    </svg>
+    <svg id="sound-icon-off" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+      <line x1="1" y1="1" x2="23" y2="23"></line>
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+    </svg>
+  </button>
+
+  <!-- Ambient Backdrop Glow -->
+  <div class="ambient-spotlight" id="backdrop-glow"></div>
+
+  <!-- MAIN VIEWPORT CONTAINER -->
+  <div class="app-viewport" id="viewport">
+
+    <!-- ==========================================================================
+       PHASE 1 & 2: MERCEDES W221 FRONT SILHOUETTE & ENGINE START BUTTON
+       ========================================================================== -->
+    <div class="phase-container" id="phase-1-2">
+      
+      <!-- Instructions Banner -->
+      <div class="start-instruction">
+        <div class="series-badge">MERCEDES-BENZ S-CLASS W221</div>
+        <h1 class="start-title">НАЖМИ СТАРТ, ЧТОБЫ ЗАПУСТИТЬ СИСТЕМУ</h1>
+      </div>
+
+      <!-- W221 Front View Vector Artwork -->
+      <div class="car-vector-wrapper" id="car-wrapper">
+        <svg class="w221-svg" viewBox="0 0 800 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="chrome-grad" x1="0" y1="0" x2="0" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="40%" stop-color="#94a3b8" />
+              <stop offset="70%" stop-color="#cbd5e1" />
+              <stop offset="100%" stop-color="#334155" />
+            </linearGradient>
+
+            <linearGradient id="xenon-beam-grad" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+              <stop offset="30%" stop-color="#00d2ff" stop-opacity="0.6" />
+              <stop offset="100%" stop-color="#00d2ff" stop-opacity="0" />
+            </linearGradient>
+
+            <filter id="xenon-glow">
+              <feGaussianBlur stdDeviation="8" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Headlight Projector Light Beams (Ignites in Phase 2) -->
+          <g class="headlight-beam" id="light-beams">
+            <polygon points="170,165 40,310 280,310" fill="url(#xenon-beam-grad)" />
+            <polygon points="630,165 520,310 760,310" fill="url(#xenon-beam-grad)" />
+          </g>
+
+          <!-- W221 Car Body Silhouette -->
+          <!-- Hood Outline & Windshield Base -->
+          <path d="M 120,180 Q 200,120 400,115 Q 600,120 680,180 L 750,210 Q 770,240 760,270 L 400,285 L 40,270 Q 30,240 50,210 Z" fill="#0c0e14" stroke="#334155" stroke-width="2" />
+          
+          <!-- Roof & Windshield Curve -->
+          <path d="M 220,130 Q 400,80 580,130" stroke="#475569" stroke-width="2" fill="none" opacity="0.6" />
+          <path d="M 160,175 Q 400,140 640,175" stroke="#64748b" stroke-width="2" fill="none" />
+
+          <!-- Side Mirrors -->
+          <path d="M 115,160 L 70,165 L 85,180 L 120,175 Z" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+          <path d="M 685,160 L 730,165 L 715,180 L 680,175 Z" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+
+          <!-- W221 Iconic Wide Front Grille -->
+          <g id="w221-grille">
+            <!-- Outer Chrome Surround -->
+            <path d="M 280,175 L 520,175 L 500,265 L 400,275 L 300,265 Z" fill="#0f172a" stroke="url(#chrome-grad)" stroke-width="4" stroke-linejoin="round" />
+            <!-- Horizontal Chrome Slats -->
+            <line x1="285" y1="195" x2="515" y2="195" stroke="url(#chrome-grad)" stroke-width="2.5" />
+            <line x1="290" y1="215" x2="510" y2="215" stroke="url(#chrome-grad)" stroke-width="2.5" />
+            <line x1="293" y1="235" x2="507" y2="235" stroke="url(#chrome-grad)" stroke-width="2.5" />
+            <line x1="296" y1="252" x2="504" y2="252" stroke="url(#chrome-grad)" stroke-width="2" />
+            <!-- Vertical Center Bar -->
+            <line x1="400" y1="175" x2="400" y2="275" stroke="url(#chrome-grad)" stroke-width="3" />
+          </g>
+
+          <!-- Standing Mercedes Three-Pointed Star on Hood -->
+          <g id="mercedes-star" transform="translate(400, 155)">
+            <circle cx="0" cy="0" r="14" fill="none" stroke="url(#chrome-grad)" stroke-width="2.5" />
+            <path d="M 0,0 L 0,-13 M 0,0 L 11,7 M 0,0 L -11,7" stroke="url(#chrome-grad)" stroke-width="2.5" stroke-linecap="round" />
+          </g>
+
+          <!-- W221 Distinctive Twin Xenon Headlights (Left & Right) -->
+          <g id="headlights-left">
+            <path d="M 125,180 L 260,180 L 250,225 L 140,220 Z" fill="#1e293b" stroke="#475569" stroke-width="2" />
+            <!-- Headlight Bulbs & LED strip -->
+            <circle class="headlight-glow" cx="170" cy="200" r="14" fill="#ffffff" filter="url(#xenon-glow)" />
+            <circle class="headlight-glow" cx="215" cy="200" r="12" fill="#00d2ff" filter="url(#xenon-glow)" />
+            <path class="headlight-glow" d="M 135,215 L 245,220" stroke="#00d2ff" stroke-width="4" filter="url(#xenon-glow)" />
+          </g>
+
+          <g id="headlights-right">
+            <path d="M 675,180 L 540,180 L 550,225 L 660,220 Z" fill="#1e293b" stroke="#475569" stroke-width="2" />
+            <!-- Headlight Bulbs & LED strip -->
+            <circle class="headlight-glow" cx="630" cy="200" r="14" fill="#ffffff" filter="url(#xenon-glow)" />
+            <circle class="headlight-glow" cx="585" cy="200" r="12" fill="#00d2ff" filter="url(#xenon-glow)" />
+            <path class="headlight-glow" d="M 665,215 L 555,220" stroke="#00d2ff" stroke-width="4" filter="url(#xenon-glow)" />
+          </g>
+
+          <!-- Lower Bumper Intake & Fog Lights -->
+          <path d="M 200,270 L 600,270 L 570,295 L 230,295 Z" fill="#020617" stroke="#334155" stroke-width="1.5" />
+          <line class="headlight-glow" x1="160" y1="285" x2="220" y2="285" stroke="#ffffff" stroke-width="3" filter="url(#xenon-glow)" />
+          <line class="headlight-glow" x1="640" y1="285" x2="580" y2="285" stroke="#ffffff" stroke-width="3" filter="url(#xenon-glow)" />
+        </svg>
+      </div>
+
+      <!-- Engine Start Button -->
+      <div class="start-button-wrapper">
+        <button class="engine-start-btn" id="start-btn">
+          <span class="btn-text-top">ENGINE</span>
+          <span class="btn-text-main">START</span>
+          <span class="btn-text-bottom">STOP</span>
+        </button>
+      </div>
+
+    </div>
+
+
+    <!-- ==========================================================================
+       PHASE 3: MERCEDES S-CLASS SPEEDOMETER & BIRTHDAY REVEAL
+       ========================================================================== -->
+    <div class="phase-container" id="phase-3">
+      
+      <!-- Digital Speedometer Gauge Artwork -->
+      <div class="gauge-wrapper">
+        <svg class="speedometer-svg" viewBox="0 0 500 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gauge-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00d2ff" />
+              <stop offset="50%" stop-color="#3b82f6" />
+              <stop offset="100%" stop-color="#ff1e27" />
+            </linearGradient>
+
+            <filter id="needle-glow">
+              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Outer Chrome Ring Bezel -->
+          <circle cx="250" cy="250" r="210" fill="#090d16" stroke="url(#chrome-grad)" stroke-width="8" />
+          <circle cx="250" cy="250" r="198" fill="#050811" stroke="#1e293b" stroke-width="3" />
+
+          <!-- Speedometer Tick Marks & Scale Numbers (0 to 260 km/h) -->
+          <!-- Dial tick marks (0: -120deg, 260: +120deg) -->
+          <g id="gauge-ticks" stroke="#64748b" stroke-width="2">
+            <!-- Render ticks via JS dynamically or clean SVG paths -->
+            <circle cx="250" cy="250" r="175" fill="none" stroke="url(#gauge-ring-grad)" stroke-width="2" stroke-dasharray="4,8" opacity="0.6" />
+          </g>
+
+          <!-- Speed Numbers -->
+          <g font-family="Orbitron, sans-serif" font-size="13" font-weight="700" fill="#cbd5e1" text-anchor="middle">
+            <text x="120" y="325">0</text>
+            <text x="95" y="270">30</text>
+            <text x="90" y="200">60</text>
+            <text x="115" y="140">90</text>
+            <text x="165" y="95">120</text>
+            <text x="250" y="75">150</text>
+            <text x="335" y="95">180</text>
+            <text x="385" y="140">210</text>
+            <text x="410" y="200">240</text>
+            <text x="405" y="270">260</text>
+          </g>
+
+          <!-- Drive Mode & Mercedes Emblem Badge inside Gauge -->
+          <text x="250" y="145" font-family="Montserrat, sans-serif" font-size="11" font-weight="800" fill="#ff9900" letter-spacing="3" text-anchor="middle">SPORT S1</text>
+          
+          <!-- Center Gauge Needle (Rotates via JS from -120deg to +120deg) -->
+          <g class="gauge-needle" id="needle">
+            <polygon points="247,250 253,250 250,65" fill="#ff1e27" filter="url(#needle-glow)" />
+            <circle cx="250" cy="250" r="16" fill="#1e293b" stroke="url(#chrome-grad)" stroke-width="4" />
+            <circle cx="250" cy="250" r="6" fill="#ff1e27" />
+          </g>
+        </svg>
+
+        <!-- Live Digital Speed Display -->
+        <div class="digital-speed">
+          <div class="speed-number" id="speed-display">0</div>
+          <div class="speed-unit">KM / H</div>
+        </div>
+      </div>
+
+      <!-- Birthday Headline -->
+      <div class="birthday-headline" id="headline">
+        <div class="merc-subtitle">ЛЕГЕНДАРНЫЙ СТИЛЬ</div>
+        <h1 class="merc-title">С ДНЁМ РОЖДЕНИЯ, БРАТ!</h1>
+      </div>
+
+      <!-- Vehicle Technical Passport VIP Card -->
+      <div class="passport-card" id="passport">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">ВЛАДЕЛЕЦ</div>
+            <div class="stat-value">БРАТАН</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">СТАТУС</div>
+            <div class="stat-value gold">ЛЕГЕНДА</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">МОЩНОСТЬ</div>
+            <div class="stat-value">∞ Л.С.</div>
+          </div>
+        </div>
+
+        <p class="wish-paragraph">
+          Желаю всегда уверенно держать штурвал своей судьбы, мчать к поставленным целям на максимальной скорости и получать от жизни только премиальный комфорт! 🚀🏎️
+        </p>
+
+        <div class="card-actions">
+          <button class="rev-btn" id="rev-btn">
+            <span>ГАЗ В ПОЛ! 🏎️</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ==========================================================================
+     4. JAVASCRIPT ANIMATION ENGINE & AUDIO SYNTHESIZER
+     ========================================================================== -->
+  <script>
+    /* --------------------------------------------------------------------------
+       A. AUDIO SYNTHESIZER (Web Audio API - V8 Starter & Engine Rev Sound)
+       -------------------------------------------------------------------------- */
+    class V8AudioSynth {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playEngineIgnition() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+
+        // 1. Starter Cranking Sound (chk-chk-chk)
+        for (let i = 0; i < 4; i++) {
+          const starterOsc = this.ctx.createOscillator();
+          const starterGain = this.ctx.createGain();
+
+          starterOsc.type = 'square';
+          starterOsc.frequency.setValueAtTime(110 - i * 10, now + i * 0.12);
+
+          starterGain.gain.setValueAtTime(0.25, now + i * 0.12);
+          starterGain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.12 + 0.08);
+
+          starterOsc.connect(starterGain);
+          starterGain.connect(this.ctx.destination);
+
+          starterOsc.start(now + i * 0.12);
+          starterOsc.stop(now + i * 0.12 + 0.08);
+        }
+
+        // 2. V8 Engine Ignition Roar & Idle (starts at 0.5s)
+        const roarStart = now + 0.5;
+
+        // Sub V8 Oscillator
+        const v8Osc1 = this.ctx.createOscillator();
+        const v8Osc2 = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        v8Osc1.type = 'sawtooth';
+        v8Osc2.type = 'triangle';
+
+        // Pitch ramp up (Roar) then settle to idle
+        v8Osc1.frequency.setValueAtTime(45, roarStart);
+        v8Osc1.frequency.exponentialRampToValueAtTime(220, roarStart + 0.4);
+        v8Osc1.frequency.exponentialRampToValueAtTime(70, roarStart + 2.0);
+
+        v8Osc2.frequency.setValueAtTime(90, roarStart);
+        v8Osc2.frequency.exponentialRampToValueAtTime(440, roarStart + 0.4);
+        v8Osc2.frequency.exponentialRampToValueAtTime(140, roarStart + 2.0);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(300, roarStart);
+        filter.frequency.exponentialRampToValueAtTime(2500, roarStart + 0.4);
+        filter.frequency.exponentialRampToValueAtTime(600, roarStart + 2.0);
+
+        gain.gain.setValueAtTime(0.01, roarStart);
+        gain.gain.linearRampToValueAtTime(0.4, roarStart + 0.3);
+        gain.gain.exponentialRampToValueAtTime(0.05, roarStart + 2.5);
+
+        v8Osc1.connect(filter);
+        v8Osc2.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        v8Osc1.start(roarStart);
+        v8Osc2.start(roarStart);
+        v8Osc1.stop(roarStart + 2.6);
+        v8Osc2.stop(roarStart + 2.6);
+      }
+
+      playRevSound() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(80, now);
+        osc.frequency.exponentialRampToValueAtTime(320, now + 0.6);
+        osc.frequency.exponentialRampToValueAtTime(90, now + 1.6);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(500, now);
+        filter.frequency.exponentialRampToValueAtTime(3500, now + 0.6);
+        filter.frequency.exponentialRampToValueAtTime(700, now + 1.6);
+
+        gain.gain.setValueAtTime(0.01, now);
+        gain.gain.linearRampToValueAtTime(0.35, now + 0.2);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 1.7);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + 1.7);
+      }
+    }
+
+    const sound = new V8AudioSynth();
+
+    // Sound toggle listener
+    const soundBtn = document.getElementById('sound-btn');
+    const soundIconOn = document.getElementById('sound-icon-on');
+    const soundIconOff = document.getElementById('sound-icon-off');
+
+    soundBtn.addEventListener('click', () => {
+      sound.muted = !sound.muted;
+      if (sound.muted) {
+        soundIconOn.style.display = 'none';
+        soundIconOff.style.display = 'block';
+      } else {
+        soundIconOn.style.display = 'block';
+        soundIconOff.style.display = 'none';
+        sound.playRevSound();
+      }
+    });
+
+
+    /* --------------------------------------------------------------------------
+       B. STATE MACHINE & LAUNCH CONTROL ANIMATION ENGINE
+       -------------------------------------------------------------------------- */
+    const startBtn = document.getElementById('start-btn');
+    const carWrapper = document.getElementById('car-wrapper');
+    const phase12 = document.getElementById('phase-1-2');
+    const phase3 = document.getElementById('phase-3');
+    const viewport = document.getElementById('viewport');
+    const needle = document.getElementById('needle');
+    const speedDisplay = document.getElementById('speed-display');
+    const headline = document.getElementById('headline');
+    const passport = document.getElementById('passport');
+    const revBtn = document.getElementById('rev-btn');
+
+    let currentSpeed = 0;
+    let speedAnimFrame = null;
+
+    // Helper: Animate digital speed readout (0 -> 220 km/h)
+    function animateDigitalSpeed(targetSpeed, durationMs) {
+      const startTime = performance.now();
+      const startSpeed = currentSpeed;
+
+      function update(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / durationMs, 1.0);
+
+        // Ease Out Cubic progression
+        const easeProgress = 1 - Math.pow(1 - progress, 3);
+        currentSpeed = Math.floor(startSpeed + (targetSpeed - startSpeed) * easeProgress);
+
+        speedDisplay.innerText = currentSpeed;
+
+        if (progress < 1.0) {
+          speedAnimFrame = requestAnimationFrame(update);
+        }
+      }
+
+      cancelAnimationFrame(speedAnimFrame);
+      speedAnimFrame = requestAnimationFrame(update);
+    }
+
+    // PHASE 1 -> PHASE 2 -> PHASE 3 IGNITION SEQUENCE
+    startBtn.addEventListener('click', () => {
+      // 1. Trigger Engine Audio
+      sound.playEngineIgnition();
+
+      // 2. Headlight Flash (Phase 2 Ignition)
+      carWrapper.classList.add('headlight-on');
+
+      // 3. Body Shake Vibration
+      viewport.classList.add('vibrating');
+      setTimeout(() => {
+        viewport.classList.remove('vibrating');
+      }, 1800);
+
+      // 4. Transition to Phase 3 Dashboard
+      setTimeout(() => {
+        phase12.classList.add('phase-hide');
+        phase3.classList.add('phase-show');
+
+        // 5. Sweep Needle to 220 km/h
+        setTimeout(() => {
+          // Speedometer needle angle mapping: 0 km/h = -120deg, 260 km/h = +120deg
+          // 220 km/h corresponds to ~ +83deg
+          needle.style.transform = 'rotate(83deg)';
+          animateDigitalSpeed(220, 2500);
+
+          // Reveal Birthday Headline & Passport Card
+          headline.classList.add('reveal');
+          passport.classList.add('reveal');
+        }, 400);
+
+      }, 1200);
+    });
+
+    // "ГАЗ В ПОЛ!" Button Click Event
+    revBtn.addEventListener('click', () => {
+      sound.playRevSound();
+
+      // Vibration boost
+      viewport.classList.add('vibrating');
+      setTimeout(() => viewport.classList.remove('vibrating'), 1200);
+
+      // Rev needle up to 260 km/h then drop back to 220 km/h
+      needle.style.transform = 'rotate(120deg)'; // 260 km/h
+      animateDigitalSpeed(260, 800);
+
+      setTimeout(() => {
+        needle.style.transform = 'rotate(83deg)'; // 220 km/h
+        animateDigitalSpeed(220, 1000);
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
